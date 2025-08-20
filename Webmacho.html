@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MachoInject Generator</title>
+<style>
+  body {
+    background: #0b0014;
+    color: #ddd;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+  .container {
+    background: #180027;
+    border-radius: 15px;
+    box-shadow: 0 0 30px #6a0ce6;
+    padding: 30px 40px 50px 40px;
+    width: 420px;
+    text-align: center;
+  }
+  h1 {
+    font-weight: 900;
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: #5d39c4; /* البنفسجي */
+  }
+  h1 .red, h1 .green {
+    color: inherit;
+  }
+  p.description {
+    font-size: 14px;
+    margin-bottom: 25px;
+    color: #bbb;
+  }
+  label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-align: left;
+    font-size: 14px;
+  }
+  input[type="text"] {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: none;
+    background: #3b2a65; /* بنفسجي داكن */
+    color: #b0a9d4; /* لون النص */
+    font-size: 14px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+  }
+  input::placeholder {
+    color: #7f73b3; /* نفس البنفسجي لكن أفتح للنص */
+    opacity: 1;
+  }
+  .btn-wrapper {
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  button#generateBtn {
+    flex: 1;
+    padding: 12px 20px;
+    background: linear-gradient(90deg, #6a0ce6, #27008a);
+    border: none;
+    border-radius: 25px;
+    color: white;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 0 12px #6a0ce6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+  }
+  button#generateBtn:hover {
+    background: linear-gradient(90deg, #7a1eff, #3a10b8);
+    box-shadow: 0 0 20px #7a1eff;
+  }
+  #refreshBtn {
+    background: transparent;
+    border: 2px solid #8a8aff;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    color: #8a8aff;
+    font-weight: bold;
+    font-size: 22px;
+    line-height: 26px;
+    cursor: pointer;
+    box-shadow: 0 0 12px #8a8aff88;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  #refreshBtn:hover {
+    background: #8a8aff22;
+  }
+  pre#codeOutput {
+    background: #222;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-top: 25px;
+    text-align: left;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-size: 14px;
+    color: #b0b0b0;
+    display: none;
+    box-shadow: 0 0 12px #4b31e8;
+  }
+  footer {
+    margin-top: 30px;
+    font-size: 12px;
+    color: #5d39c4;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1><span class="red">MachoInject</span> <span class="green">Generator</span></h1>
+    <p class="description">Generate MachoInjectResource code with custom resource and trigger names</p>
+
+    <label for="resourceName">Resource Name</label>
+    <input type="text" id="resourceName" placeholder="Enter resource name" />
+
+    <label for="triggerName">Trigger Name</label>
+    <input type="text" id="triggerName" placeholder="Enter trigger name" />
+
+    <div class="btn-wrapper">
+      <button id="generateBtn">⚙️ Generate Code</button>
+      <button id="refreshBtn" title="Refresh page">&#x21bb;</button>
+    </div>
+
+    <pre id="codeOutput"></pre>
+
+    <footer>made by Ali</footer>
+  </div>
+
+  <script>
+    const generateBtn = document.getElementById('generateBtn');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const resourceInput = document.getElementById('resourceName');
+    const triggerInput = document.getElementById('triggerName');
+    const codeOutput = document.getElementById('codeOutput');
+
+    generateBtn.addEventListener('click', () => {
+      const resource = resourceInput.value.trim();
+      const trigger = triggerInput.value.trim();
+
+      if(!resource || !trigger) {
+        alert('Please enter both resource and trigger names!');
+        return;
+      }
+
+      const code = `MachoInjectResource("${resource}", [[\n  ${trigger}\n]])`;
+      codeOutput.textContent = code;
+      codeOutput.style.display = 'block';
+    });
+
+    refreshBtn.addEventListener('click', () => {
+      location.reload();
+    });
+  </script>
+</body>
+</html>
